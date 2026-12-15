@@ -28,7 +28,7 @@ export function reviewFromBackend(doc) {
     rating: doc.rating,
     notes: Array.isArray(doc.notes) ? doc.notes : [],
     body: doc.body ?? '',
-    authorId: doc.userId,
+    authorId: doc.username,
     authorName: doc.username,
     date: typeof createdAt === 'string' ? createdAt.slice(0, 10) : createdAt,
     createdAt,
