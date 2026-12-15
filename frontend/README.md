@@ -1,4 +1,4 @@
-# Cuppa 2.0 — Coffee Brew Log & Tasting Board (redesign prototype)
+# Cuppa 2.0 - Coffee Brew Log & Tasting Board (redesign prototype)
 
 An experimental, high-fidelity redesign of **Cuppa**, built for the CS 5610 Web Development final
 project at Northeastern University. Cuppa helps people record coffee brewing recipes, recreate their
@@ -7,7 +7,7 @@ best brews, and discover coffee through community tasting reviews.
 > **Status: migrated.** This design started as a disposable static prototype (tag `prototype-v1`,
 > mock data in `localStorage`). It has since been wired up to the real Express + MongoDB backend
 > in `../backend` (see "Mock functionality to connect to the backend" below, now "What changed when
-> this was wired to the real backend") and lives on the `final-project-v2` branch — `main` (the
+> this was wired to the real backend") and lives on the `final-project-v2` branch - `main` (the
 > graded Project 3 submission) and its deployment are untouched.
 
 ![Homepage, desktop](docs/screenshots/home-desktop.png)
@@ -34,7 +34,7 @@ best brews, and discover coffee through community tasting reviews.
 
 ## Quick start
 
-Requires Node 20+, MongoDB (a connection string in `MONGODB_URI`), and a `SESSION_SECRET` — same
+Requires Node 20+, MongoDB (a connection string in `MONGODB_URI`), and a `SESSION_SECRET` - same
 requirements as `../backend`, since this frontend now needs that real backend running to do
 anything beyond render empty pages.
 
@@ -44,26 +44,26 @@ npm install
 npm run dev          # http://localhost:5173, proxies /api/* to the backend on :3000
 ```
 
-| Script                    | What it does                                                                     |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| `npm run dev`             | Vite dev server (proxies `/api` to `http://localhost:3000`)                        |
-| `npm run build`           | Production build into `dist/` (served by `../backend/server.js`)                   |
-| `npm run preview`         | Serve the build alone at http://localhost:4173, **no backend** — fine for a quick visual check, not for the checks below |
-| `npm run lint`            | ESLint (React, hooks, **jsx-a11y strict**, Prettier-compatible)       |
-| `npm run format:check`    | Prettier check (`npm run format` to fix)                              |
-| `npm test`                | Vitest unit tests for utilities and the data generator                |
-| `npm run test:e2e`        | Playwright run-through of the full 13-step demo workflow              |
-| `npm run test:a11y`       | axe-core audit of every route and interactive state                   |
-| `npm run test:responsive` | Horizontal-overflow + "Log a Brew above the fold" check at 6 widths   |
-| `npm run test:study`      | Replays the four tasks from the Coffee Reviews usability study        |
-| `npm run test:recipes`    | Recipe Book end to end: save, Brew this, rename, remove, charts       |
-| `npm run screenshots`     | Regenerates `docs/screenshots/`                                       |
-| `npm run check`           | lint + format check + unit tests + build                              |
+| Script                    | What it does                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`             | Vite dev server (proxies `/api` to `http://localhost:3000`)                                                              |
+| `npm run build`           | Production build into `dist/` (served by `../backend/server.js`)                                                         |
+| `npm run preview`         | Serve the build alone at http://localhost:4173, **no backend** - fine for a quick visual check, not for the checks below |
+| `npm run lint`            | ESLint (React, hooks, **jsx-a11y strict**, Prettier-compatible)                                                          |
+| `npm run format:check`    | Prettier check (`npm run format` to fix)                                                                                 |
+| `npm test`                | Vitest unit tests for utilities and the data generator                                                                   |
+| `npm run test:e2e`        | Playwright run-through of the full 13-step demo workflow                                                                 |
+| `npm run test:a11y`       | axe-core audit of every route and interactive state                                                                      |
+| `npm run test:responsive` | Horizontal-overflow + "Log a Brew above the fold" check at 6 widths                                                      |
+| `npm run test:study`      | Replays the four tasks from the Coffee Reviews usability study                                                           |
+| `npm run test:recipes`    | Recipe Book end to end: save, Brew this, rename, remove, charts                                                          |
+| `npm run screenshots`     | Regenerates `docs/screenshots/`                                                                                          |
+| `npm run check`           | lint + format check + unit tests + build                                                                                 |
 
-The browser-based scripts (`test:e2e`, `test:a11y`, etc.) need the **real backend** behind them —
+The browser-based scripts (`test:e2e`, `test:a11y`, etc.) need the **real backend** behind them -
 they exercise live login, saving and deleting. Run `npm run build`, then `cd ../backend && npm
 start`, then from here: `BASE_URL=http://localhost:3000 npm run test:e2e` (and the same
-`BASE_URL=http://localhost:3000` prefix for the other `test:*` scripts — their default of
+`BASE_URL=http://localhost:3000` prefix for the other `test:*` scripts - their default of
 `http://localhost:4173` is `vite preview`, which has no backend behind it and will fail every
 login-gated step). They use your installed Google Chrome through `playwright-core` (no browser
 download); set `CHROME_PATH` if Chrome lives elsewhere.
@@ -72,7 +72,7 @@ download); set `CHROME_PATH` if Chrome lives elsewhere.
 
 On **Login**, choose **Continue with demo account** to sign in as the real seeded `demo_brewer`
 account, whose journal holds 1,200 real brews in MongoDB. Or create your own account on
-**Register** to see an empty journal. Everything you do is saved on the server — this is the
+**Register** to see an empty journal. Everything you do is saved on the server - this is the
 shared demo account, so changes you make are visible to anyone else trying the demo too.
 
 The full scripted workflow from the brief works end to end, and `npm run test:e2e` checks it
@@ -269,8 +269,8 @@ core experiences; a three-step “How Cuppa works”; a closing call to action; 
 | 2   | Water temperature units were unclear            | The field is labelled **“Water temperature (°F)”**, has a °F suffix and a Fahrenheit hint, and the validation messages mention °F. Every displayed temperature uses `formatTemp()` → `200°F`. The app uses Fahrenheit throughout.                                           |
 | 3   | Log a Brew was not prominent enough             | The largest, darkest button on the page, in the dashboard heading area: 56px tall and full-width on mobile. `npm run test:responsive` confirms it is above the fold from 320px to 1440px. It's also reachable from the footer, the empty state and every **Repeat** action. |
 | 4   | Editing had no confirmation                     | A native `<dialog>`: “Save changes to this brew?” with **Cancel** (focused first) and **Confirm changes**. Escape or Cancel keeps the edits in the form, and focus returns to Save. Edit mode is also labelled on the page.                                                 |
-| —   | One participant wanted more filters; two didn't | Method, rating and sort stay visible. Origin and date range sit behind a **More filters** disclosure, so nothing extra shows up for people who don't need it.                                                                                                               |
-| —   | Participants liked the cup rating               | Kept and improved: native radio inputs, arrow-key support, a hover preview and a text readout.                                                                                                                                                                              |
+| -   | One participant wanted more filters; two didn't | Method, rating and sort stay visible. Origin and date range sit behind a **More filters** disclosure, so nothing extra shows up for people who don't need it.                                                                                                               |
+| -   | Participants liked the cup rating               | Kept and improved: native radio inputs, arrow-key support, a hover preview and a text readout.                                                                                                                                                                              |
 
 ## Coffee Reviews usability study (Sai Varun) → fixes
 
@@ -392,7 +392,7 @@ Issues found and fixed during testing:
 
 ## Deployment
 
-This is no longer a standalone static frontend — it's served by the real Express backend in
+This is no longer a standalone static frontend - it's served by the real Express backend in
 `../backend`, exactly like the original Cuppa. `npm run build` here produces `dist/`, and
 `backend/server.js` serves it (`express.static(".../frontend/dist")`) with an SPA fallback to
 `index.html` so client-side routes survive a refresh. There's no separate static-hosting step.
@@ -403,7 +403,7 @@ instead, this file's `vite.config.js` proxies `/api/*` to `http://localhost:3000
 backend alongside `npm run dev` the same way.
 
 To deploy: on Render, **New → Web Service**, point it at the `final-project-v2` branch of this
-repo (not `main` — that's the graded Project 3 submission and stays on its own, untouched Render
+repo (not `main` - that's the graded Project 3 submission and stays on its own, untouched Render
 service), build command `cd frontend && npm install && npm run build && cd ../backend && npm install`,
 start command `cd backend && npm start`, and set `MONGODB_URI`/`SESSION_SECRET` in that service's
 own environment variables (use a separate database from the submitted app's, so nothing here can
@@ -431,36 +431,36 @@ Desktop (1440px) and mobile (390px) full-page captures of every major page are i
 This section used to be a forward-looking plan ("mock functionality to connect to the backend").
 It's now a record of what actually happened during the migration onto `final-project-v2`:
 
-| Was (prototype-v1, mock) | Is now (real Express + MongoDB backend) |
-| --- | --- |
-| `services/authService.js`: users and session in localStorage, unsalted SHA-256 | Real `POST /api/auth/register`, `/login`, `/logout`, `GET /session` (bcrypt + Passport + an express-session/connect-mongo cookie). See `authService.js` and `AuthContext.jsx`. |
-| `services/brewService.js`: `loadBrews` / `saveBrews` / `buildBrew` over localStorage | `GET/POST /api/brews`, `PUT/DELETE /api/brews/:id`, scoped to the signed-in user. `brewMapper.js` converts between this app's brew shape (`bean`, `ratio` as a number, `brewTimeSec`, `tempF`) and the backend's wire shape (`beanName`, `ratio` as `"1:16"`, `brewTime` as `"3:30"`, `waterTemp`), so nothing else had to change. |
-| `BrewsContext`: synchronous, bulk-array localStorage read/write on every change | Fetches the signed-in user's brews once (`GET /api/brews`), then `addBrew`/`updateBrew`/`deleteBrew` are real async calls; filter/sort/paginate stay client-side exactly as before. |
-| `data/generateBrews.js`: 1,200 synthetic brews generated in the browser for the demo user | Removed from the runtime path. The real 1,200-brew seed already lives in MongoDB (`backend/scripts/seedBrews.js`, account `demo_brewer`). The generator is kept only as a deterministic fixture for `brewQuery.test.js`. |
-| `features/tastingBoard/services/reviewService.js`, `seedReviews.js`'s mock list | `GET/POST /api/tastings`, `PUT/DELETE /api/tastings/:id`. `reviewMapper.js` handles the `coffee` ↔ `coffeeName` rename. `roastLevel`, `process` and `body` were added to the backend (`db/tastings.js`, additive and optional — older seeded reviews just don't have them). |
-| Review ownership checked only on the client (`useReviews`) | Still checked on the client for UX, **and** re-checked by the server (`PUT/DELETE /api/tastings/:id` only match `{ _id, userId }`). |
-| `RequireAuth`: read a local session object synchronously | Asks the server (`GET /api/auth/session`) once on load; `AuthContext` exposes `checkingSession` so a signed-in user isn't bounced to `/login` for a flash while that request is in flight. |
-| **Reset demo data** (restored the original 1,200 brews from a bundled generator) | Removed. The real `demo_brewer` account is shared by everyone trying the deployed site, not private to one browser, so a self-serve "wipe and regenerate" button isn't safe to expose. My Brews shows a plain notice instead: "You're using the shared demo account — changes are visible to anyone else using it too." |
-| `services/recipeService.js` (saved Recipe Book entries) | **Intentionally left as-is.** Sweet-spot insights are computed from real brews; named *saved* recipes still live in localStorage per browser (disclosed on the Recipe Book page). There's no `recipes` collection — adding one was judged lower priority than the Brew Log/Coffee Reviews CRUD the rubric actually grades. |
-| Login/Register disclaimer: "accounts are simulated and stored in this browser" | Updated to say accounts are real and stored on the server, since that's now true. |
+| Was (prototype-v1, mock)                                                                  | Is now (real Express + MongoDB backend)                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `services/authService.js`: users and session in localStorage, unsalted SHA-256            | Real `POST /api/auth/register`, `/login`, `/logout`, `GET /session` (bcrypt + Passport + an express-session/connect-mongo cookie). See `authService.js` and `AuthContext.jsx`.                                                                                                                                                     |
+| `services/brewService.js`: `loadBrews` / `saveBrews` / `buildBrew` over localStorage      | `GET/POST /api/brews`, `PUT/DELETE /api/brews/:id`, scoped to the signed-in user. `brewMapper.js` converts between this app's brew shape (`bean`, `ratio` as a number, `brewTimeSec`, `tempF`) and the backend's wire shape (`beanName`, `ratio` as `"1:16"`, `brewTime` as `"3:30"`, `waterTemp`), so nothing else had to change. |
+| `BrewsContext`: synchronous, bulk-array localStorage read/write on every change           | Fetches the signed-in user's brews once (`GET /api/brews`), then `addBrew`/`updateBrew`/`deleteBrew` are real async calls; filter/sort/paginate stay client-side exactly as before.                                                                                                                                                |
+| `data/generateBrews.js`: 1,200 synthetic brews generated in the browser for the demo user | Removed from the runtime path. The real 1,200-brew seed already lives in MongoDB (`backend/scripts/seedBrews.js`, account `demo_brewer`). The generator is kept only as a deterministic fixture for `brewQuery.test.js`.                                                                                                           |
+| `features/tastingBoard/services/reviewService.js`, `seedReviews.js`'s mock list           | `GET/POST /api/tastings`, `PUT/DELETE /api/tastings/:id`. `reviewMapper.js` handles the `coffee` ↔ `coffeeName` rename. `roastLevel`, `process` and `body` were added to the backend (`db/tastings.js`, additive and optional - older seeded reviews just don't have them).                                                        |
+| Review ownership checked only on the client (`useReviews`)                                | Still checked on the client for UX, **and** re-checked by the server (`PUT/DELETE /api/tastings/:id` only match `{ _id, userId }`).                                                                                                                                                                                                |
+| `RequireAuth`: read a local session object synchronously                                  | Asks the server (`GET /api/auth/session`) once on load; `AuthContext` exposes `checkingSession` so a signed-in user isn't bounced to `/login` for a flash while that request is in flight.                                                                                                                                         |
+| **Reset demo data** (restored the original 1,200 brews from a bundled generator)          | Removed. The real `demo_brewer` account is shared by everyone trying the deployed site, not private to one browser, so a self-serve "wipe and regenerate" button isn't safe to expose. My Brews shows a plain notice instead: "You're using the shared demo account - changes are visible to anyone else using it too."            |
+| `services/recipeService.js` (saved Recipe Book entries)                                   | **Intentionally left as-is.** Sweet-spot insights are computed from real brews; named _saved_ recipes still live in localStorage per browser (disclosed on the Recipe Book page). There's no `recipes` collection - adding one was judged lower priority than the Brew Log/Coffee Reviews CRUD the rubric actually grades.         |
+| Login/Register disclaimer: "accounts are simulated and stored in this browser"            | Updated to say accounts are real and stored on the server, since that's now true.                                                                                                                                                                                                                                                  |
 
 ## Known limitations
 
 - **Photography.** Only the hero uses a photo (the original Cuppa `hero-coffee.jpg`); confirm its
   licence before any public release beyond the course.
 - **Saved Recipe Book entries are per browser.** Brews and Coffee Reviews are real and shared
-  (MongoDB); the *named, saved* recipes in the Recipe Book are still `localStorage`-only and won't
+  (MongoDB); the _named, saved_ recipes in the Recipe Book are still `localStorage`-only and won't
   follow you to another device. See "What changed when this was wired to the real backend" above.
 - **Optional enhancements not built:** dark theme and method illustrations. Each would add
   contrast testing and complexity without serving the core workflow yet.
 - **Testing scope.** Accessibility was tested with axe-core, Lighthouse and scripted keyboard
   checks in Chrome, against the static prototype before this migration. Re-run `npm run
-  test:browser` against the real backend (see Deployment) before relying on these results again,
-  and do a manual screen-reader pass (VoiceOver/NVDA) and a check in Safari/Firefox — none of
+test:browser` against the real backend (see Deployment) before relying on these results again,
+  and do a manual screen-reader pass (VoiceOver/NVDA) and a check in Safari/Firefox - none of
   those were covered either.
 - Date inputs use the browser's locale format (e.g. `12/11/2026` in en-US).
 - The shared `demo_brewer` account's 1,200 brews live in MongoDB now (see `backend/scripts/
-  seedBrews.js`), not in `localStorage` — "Reset demo data" was removed because this is no longer
+seedBrews.js`), not in `localStorage` - "Reset demo data" was removed because this is no longer
   a private per-browser copy (see the migration table above).
 
 ## License
