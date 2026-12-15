@@ -44,7 +44,6 @@ export function sweetSpots(brews, { minBrews = 5 } = {}) {
     const top = all.filter((b) => b.rating >= 4);
     if (all.length < minBrews || top.length < 3) continue;
 
-    
     const buckets = ratioBreakdown(all, method, { min: 5 });
     const bestBucket = [...buckets].sort((a, b) => b.average - a.average || b.count - a.count)[0];
     const ratio = bestBucket

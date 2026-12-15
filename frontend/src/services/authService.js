@@ -43,5 +43,7 @@ export async function logout() {
   try {
     await api.post('/auth/logout');
   } catch {
-    }
+    // Ignored: the caller clears local session state regardless of whether
+    // the server call succeeds, so a network error here shouldn't block logout.
+  }
 }

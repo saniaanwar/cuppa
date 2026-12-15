@@ -25,6 +25,10 @@ function Toast({ toast, onDismiss }) {
   const Icon = ICONS[toast.tone] ?? Info;
 
   return (
+    // This list item isn't made interactive; hover/focus only pause the
+    // auto-dismiss timer, and mouse and keyboard users get the same behavior
+    // via the paired onFocus/onBlur handlers.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <li
       className={`${styles.toast} ${styles[toast.tone]}`}
       onMouseEnter={() => setPaused(true)}

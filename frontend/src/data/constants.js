@@ -55,7 +55,7 @@ export const DATE_FILTERS = [
   { value: '365', label: 'Last 12 months' },
 ];
 
-export const PAGE_SIZE = 12; 
+export const PAGE_SIZE = 12;
 
 export const DEMO_ANCHOR_DATE = '2026-12-10';
 
