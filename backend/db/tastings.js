@@ -16,7 +16,14 @@ function tastingFields(data) {
     roaster: data.roaster.trim(),
     origin: typeof data.origin === "string" ? data.origin.trim() : "",
     rating: data.rating,
-    notes: typeof data.notes === "string" ? data.notes.trim() : "",
+    notes: Array.isArray(data.notes)
+      ? data.notes.map((note) => String(note).trim()).filter(Boolean)
+      : typeof data.notes === "string" && data.notes.trim()
+        ? [data.notes.trim()]
+        : [],
+    roastLevel: typeof data.roastLevel === "string" ? data.roastLevel.trim() : "",
+    process: typeof data.process === "string" ? data.process.trim() : "",
+    body: typeof data.body === "string" ? data.body.trim() : "",
   };
 }
 
@@ -77,7 +84,7 @@ export async function updateTasting(id, userId, data) {
   const tastings = await tastingsCollection();
   return tastings.findOneAndUpdate(
     { _id: new ObjectId(id), userId },
-    { $set: tastingFields(data) },
+    { $set: { ...tastingFields(data), updatedAt: new Date() } },
     { returnDocument: "after" },
   );
 }
