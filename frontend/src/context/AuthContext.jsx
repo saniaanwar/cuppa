@@ -1,53 +1,55 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import PropTypes from "prop-types";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import PropTypes from 'prop-types';
+import * as authService from '../services/authService.js';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
-    fetch("/api/auth/session")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setUser(data))
-      .finally(() => setLoading(false));
+    let cancelled = false;
+    authService.getSession().then((session) => {
+      if (!cancelled) {
+        setUser(session);
+        setCheckingSession(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  async function login(username, password) {
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.errors?.[0] || "Login failed.");
-    setUser(data);
-    return data;
-  }
+  const login = useCallback(async (credentials) => {
+    const session = await authService.login(credentials);
+    setUser(session);
+    return session;
+  }, []);
 
-  async function register(username, password) {
-    const res = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.errors?.[0] || "Registration failed.");
-    setUser(data);
-    return data;
-  }
+  const register = useCallback(async (details) => {
+    const session = await authService.register(details);
+    setUser(session);
+    return session;
+  }, []);
 
-  async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+  const loginDemo = useCallback(async () => {
+    const session = await authService.loginDemo();
+    setUser(session);
+    return session;
+  }, []);
+
+  const logout = useCallback(async () => {
+    await authService.logout();
     setUser(null);
-  }
+  }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({ user, checkingSession, login, register, loginDemo, logout }),
+    [user, checkingSession, login, register, loginDemo, logout],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 AuthProvider.propTypes = {
@@ -55,5 +57,7 @@ AuthProvider.propTypes = {
 };
 
 export function useAuth() {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used inside <AuthProvider>');
+  return context;
 }
