@@ -163,7 +163,7 @@ export default function MyBrews() {
           <p className={styles.description}>
             {isEmpty
               ? 'Your coffee journal. Log a brew to start building recipes you can repeat.'
-              : 'Your coffee journal — every recipe, rating and tasting note in one place.'}
+              : 'Your coffee journal - every recipe, rating and tasting note in one place.'}
           </p>
         </div>
         <div className={styles.headerActions}>

@@ -15,7 +15,7 @@ export default function PasswordRequirements({ id, requirements, showFailures })
               <Icon aria-hidden="true" className={styles.icon} />
               <span>
                 {req.label}
-                <span className="visually-hidden">{req.met ? ' — met' : ' — not met yet'}</span>
+                <span className="visually-hidden">{req.met ? ' - met' : ' - not met yet'}</span>
               </span>
             </li>
           );

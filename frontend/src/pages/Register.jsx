@@ -81,7 +81,7 @@ export default function Register() {
     <AuthLayout
       title="Create your account"
       intro="Start a brew journal you’ll actually come back to."
-      quote="Write it down while it’s still warm — tomorrow’s cup will thank you."
+      quote="Write it down while it’s still warm - tomorrow’s cup will thank you."
     >
       {serverError && !serverError.field && (
         <div ref={alertRef} tabIndex={-1} role="alert" className={styles.formError}>

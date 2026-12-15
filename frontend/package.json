@@ -2,7 +2,7 @@
   "name": "cuppa-frontend",
   "private": true,
   "version": "2.0.0",
-  "description": "Cuppa 2.0 — Coffee Brew Log & Tasting Board (frontend), redesigned for the CS 5610 final project.",
+  "description": "Cuppa 2.0 - Coffee Brew Log & Tasting Board (frontend), redesigned for the CS 5610 final project.",
   "license": "MIT",
   "type": "module",
   "engines": {

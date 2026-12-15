@@ -110,7 +110,7 @@ export default function EditBrew() {
         }
       >
         <p className={styles.dialogNote}>
-          Choose Cancel to keep editing — your changes stay in the form.
+          Choose Cancel to keep editing - your changes stay in the form.
         </p>
       </Dialog>
 

@@ -160,12 +160,12 @@ const NOTE_OPENERS = [
 const NOTE_CLOSERS = {
   5: [
     'Best cup this month.',
-    'Nailed it — keep this recipe.',
+    'Nailed it - keep this recipe.',
     'Would brew exactly the same again.',
   ],
   4: ['Very close to dialled in.', 'Lovely as it cooled.', 'Next time maybe a touch finer.'],
   3: ['Pleasant but a little flat.', 'Try a hotter brew next time.', 'Fine, not memorable.'],
-  2: ['Under-extracted and sour.', 'Bitter finish — grind coarser.', 'Too thin, raise the dose.'],
+  2: ['Under-extracted and sour.', 'Bitter finish - grind coarser.', 'Too thin, raise the dose.'],
   1: ['Channelled badly.', 'Stale beans, skip.', 'Over-extracted and harsh.'],
 };
 
@@ -214,7 +214,7 @@ export function generateBrews({ count = 1200, seed = 5610, days = 1090 } = {}) {
     );
 
     const flavours = rand.sample(origin.notes, rand.int(2, 3));
-    const notes = `${rand.pick(NOTE_OPENERS)} — ${flavours.join(', ')}. ${rand.pick(NOTE_CLOSERS[rating])}`;
+    const notes = `${rand.pick(NOTE_OPENERS)} - ${flavours.join(', ')}. ${rand.pick(NOTE_CLOSERS[rating])}`;
 
     const dayOffset = Math.min(days, Math.round((i / count) * days + rand.int(0, 2)));
     const date = toISODate(addDays(DEMO_ANCHOR_DATE, dayOffset - days));

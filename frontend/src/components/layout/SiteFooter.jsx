@@ -57,7 +57,7 @@ export default function SiteFooter() {
           <h2 className={styles.heading}>About this project</h2>
           <p>
             Cuppa 2.0 is a redesign built for CS 5610 Web Development at Northeastern University.
-            Brews and reviews are real, stored in our database — the sample data is synthetic, but
+            Brews and reviews are real, stored in our database - the sample data is synthetic, but
             anything you add is saved on the server, not just in this browser.
           </p>
         </div>

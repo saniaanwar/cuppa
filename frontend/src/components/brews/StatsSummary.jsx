@@ -14,13 +14,13 @@ export default function StatsSummary({ stats }) {
     {
       icon: Star,
       label: 'Average rating',
-      value: stats.averageRating ?? '—',
+      value: stats.averageRating ?? '-',
       detail: 'out of 5 cups',
     },
     {
       icon: FlaskConical,
       label: 'Most-used method',
-      value: stats.topMethod ?? '—',
+      value: stats.topMethod ?? '-',
       detail: stats.topMethod ? `${share}% of your brews` : 'no brews yet',
     },
     {

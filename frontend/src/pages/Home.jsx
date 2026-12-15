@@ -124,7 +124,7 @@ export default function Home() {
             </dl>
             <CupScore rating={5} size="sm" />
           </div>
-          <figcaption className={styles.caption}>No. 01 — The morning pour</figcaption>
+          <figcaption className={styles.caption}>No. 01 - The morning pour</figcaption>
         </figure>
       </section>
 

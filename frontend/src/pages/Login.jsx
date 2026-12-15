@@ -80,7 +80,7 @@ export default function Login() {
         <Sparkles aria-hidden="true" className={styles.demoIcon} />
         <div className={styles.demoBody}>
           <h2 className={styles.demoTitle}>Exploring the prototype?</h2>
-          <p>Use the demo account — it comes with 1,200 sample brews.</p>
+          <p>Use the demo account - it comes with 1,200 sample brews.</p>
           <Button
             variant="secondary"
             onClick={handleDemo}

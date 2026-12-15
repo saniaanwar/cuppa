@@ -41,6 +41,7 @@ export async function findBestBrew(userId) {
 }
 
 export async function findBrewById(id) {
+  if (!ObjectId.isValid(id)) return null;
   const brews = await brewsCollection();
   return brews.findOne({ _id: new ObjectId(id) });
 }
@@ -56,6 +57,7 @@ export async function createBrew(userId, data) {
 }
 
 export async function updateBrew(id, userId, data) {
+  if (!ObjectId.isValid(id)) return null;
   const brews = await brewsCollection();
   const result = await brews.findOneAndUpdate(
     { _id: new ObjectId(id), userId },
@@ -66,6 +68,7 @@ export async function updateBrew(id, userId, data) {
 }
 
 export async function deleteBrew(id, userId) {
+  if (!ObjectId.isValid(id)) return false;
   const brews = await brewsCollection();
   const result = await brews.deleteOne({ _id: new ObjectId(id), userId });
   return result.deletedCount > 0;
