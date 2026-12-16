@@ -18,7 +18,7 @@ bean reviews.
 
 ## GitHub Repository
 
-[shyamrachna25/cuppa — final-project-v2](https://github.com/shyamrachna25/cuppa/tree/final-project-v2)
+[shyamrachna25/cuppa (final-project-v2 branch)](https://github.com/shyamrachna25/cuppa/tree/final-project-v2)
 
 ## Live Website
 
@@ -84,23 +84,31 @@ of coffee drinkers:
 
 ## How to Use
 
-1. Open the **Tasting Board** from the nav bar. Anyone can browse it
-   without logging in.
-2. Search by coffee, roaster or notes, and filter by roaster, origin or
-   minimum rating. Each card shows the coffee's average rating across all
-   reviews.
-3. **Register** or **Log in** to write a review, or to open **My Brews**
-   and log your own brews.
-4. On **My Brews**, filter by method or date. The banner at the top shows
-   your best-rated brew.
-5. Your own reviews and brews show **edit** and **delete** buttons.
+1. Open **Coffee Reviews** from the nav bar. Anyone can browse it without
+   logging in.
+2. Search by coffee, roaster or tasting note, filter by roaster, origin,
+   roast level or minimum rating, and sort by newest or highest rated.
+   Each card shows the coffee's average rating across all reviews.
+3. **Register** or **Log in** (or use a demo account above) to write a
+   review or keep a brew log.
+4. Click **Write a review** to post one. **My Reviews** lists every review
+   you have written, with **Edit** and **Delete** buttons.
+5. Click **Log a Brew** to record a brew. On **My Brews**, search and filter
+   your log by method, rating, origin or date, and switch between grid and
+   list view. The banner at the top shows your best-rated brew.
+6. Open **Recipe Book** to see the recipe behind your best cups for each
+   method. Save the ones you like and brew them again.
+7. Your own reviews and brews show **Edit** and **Delete** buttons.
+   Deleting always asks you to confirm first.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 18 (with Hooks), built with Vite, React Router,
-  PropTypes, Fetch API
+- **Frontend:** React 19 (with Hooks), built with Vite, React Router 7,
+  PropTypes, CSS Modules, Fetch API, Lucide icons
+- **Fonts:** Playfair Display for headings and DM Sans for body text,
+  self-hosted with Fontsource
 - **Backend:** Node.js, Express (ES modules)
 - **Authentication:** Passport (local strategy), `express-session`,
   sessions stored in MongoDB via `connect-mongo`, passwords hashed with
@@ -139,9 +147,11 @@ author can edit or delete it (checked server-side, not just hidden in the
 UI).
 
 - Create, edit, and delete your own reviews: coffee name, roaster, origin,
-  rating (1-5 coffee cups), and tasting notes
-- Browse every review, newest first, and filter by roaster, origin
-  (case-insensitive, partial match), and minimum rating
+  roast level, process, rating (1-5 coffee cups), tasting notes, and a
+  written review
+- A **My Reviews** page lists every review you have written
+- Browse every review, sorted by newest or highest rated, and filter by
+  roaster, origin, roast level, and minimum rating
 - Search box that matches the coffee name, roaster, or tasting notes, and
   combines with the filters
 - The page shows the total number of reviews, or "Showing X of Y" while a
@@ -160,6 +170,7 @@ UI).
 ├── Design.md
 ├── LICENSE
 ├── .prettierrc.json
+├── screenshots/                  - README screenshots (v2/ is the current UI)
 │
 ├── backend/
 │   ├── server.js
@@ -189,36 +200,38 @@ UI).
     ├── package.json
     ├── eslint.config.js
     ├── vite.config.js
-    ├── public/                   - hero photo and background patterns
+    ├── public/                   - favicon and robots.txt
+    ├── scripts/                  - Playwright helper scripts (accessibility, keyboard, screenshots)
     └── src/
         ├── main.jsx
-        ├── App.jsx
-        ├── index.css             - color variables and shared base styles
-        ├── components/           - each component with its own .css file
-        │   ├── NavBar.jsx        - shared nav (used by both features)
-        │   ├── AuthForm.jsx      - shared login/register form
-        │   ├── ProtectedRoute.jsx - shared login-required route guard
-        │   ├── ActionIcons.jsx   - edit and delete icons
-        │   ├── CupRating.jsx     - coffee-cup rating, display or interactive
-        │   ├── BestBrewBanner.jsx - the "best brew" display
-        │   ├── BrewCard.jsx      - one logged brew, ticket-style
-        │   ├── BrewFilterBar.jsx - method and date range filters
-        │   ├── BrewForm.jsx      - create/edit brew form
-        │   ├── TastingCard.jsx   - one review, with its coffee's average
-        │   ├── TastingFilterBar.jsx - search, roaster, origin and rating filters
-        │   └── TastingForm.jsx   - create/edit review form
-        ├── constants/
-        │   └── brewMethods.js    - method list and method-to-color mapping
-        ├── context/
-        │   └── AuthContext.jsx   - shared session state
-        ├── utils/
-        │   └── formatRelativeTime.js - "3 days ago" style dates
-        └── pages/
-            ├── HomePage.jsx
-            ├── LoginPage.jsx
-            ├── RegisterPage.jsx
-            ├── BrewsPage.jsx     - the Brew Log page
-            └── TastingsPage.jsx  - the Tasting Board page
+        ├── App.jsx               - all routes
+        ├── styles/
+        │   ├── tokens.css        - colors, fonts, spacing and other design tokens
+        │   └── global.css        - shared base styles
+        ├── assets/               - hero photo and background patterns
+        ├── components/           - each component with its own .module.css file
+        │   ├── layout/           - Layout, SiteHeader, SiteFooter, SkipLink, RequireAuth
+        │   ├── ui/               - Button, Dialog, FormField, CupRating, Pagination, toasts
+        │   ├── auth/             - AuthLayout, PasswordField, PasswordRequirements
+        │   ├── brews/            - BrewCard, BrewRow, BrewForm, BrewFilters, BestBrew, dialogs
+        │   ├── recipes/          - RecipeCard, SweetSpotCard, InsightBars, RecipeDialogs
+        │   └── illustrations/    - SVG illustrations for empty states and the home page
+        ├── pages/                - Home, Login, Register, MyBrews, NewBrew, EditBrew,
+        │                           RecipeBook, NotFound
+        ├── features/
+        │   └── tastingBoard/     - the Coffee Reviews feature
+        │       ├── pages/        - TastingBoardPage, ReviewEditorPage, MyReviewsPage
+        │       ├── components/   - ReviewCard, ReviewFilters, ReviewForm, DeleteReviewDialog
+        │       ├── services/     - reviewService (API calls) and reviewMapper
+        │       ├── hooks/        - useReviews
+        │       ├── data/         - roast level and process options
+        │       └── utils/        - coffeeAverages
+        ├── context/              - AuthContext, BrewsContext, RecipesContext, ToastContext
+        ├── services/             - apiClient, authService, brewService, brewMapper, recipeService
+        ├── hooks/                - useBrewSuggestions, useDebouncedValue, useDocumentTitle,
+        │                           useRouteFocus
+        ├── data/                 - shared constants (brew methods, grind sizes, sort options)
+        └── utils/                - formatting, validation, brew stats and recipe insights
 ```
 
 ---
@@ -359,8 +372,12 @@ tastings collection
   roaster      required
   origin       optional
   rating       whole number 1-5, required
-  notes        optional
+  roastLevel   optional, e.g. Light, Medium, Dark
+  process      optional, e.g. Washed, Natural, Honey
+  notes        flavour notes, saved as a list (the seed script saves one string)
+  body         optional written review
   createdAt
+  updatedAt    set when a review is edited
 ```
 
 The tastings server only saves the fields above, so a client cannot set
