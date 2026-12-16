@@ -392,7 +392,7 @@ The tastings server only saves the fields above, so a client cannot set
 
 ## Use of GenAI Tools
 
-We used Claude (Anthropic) for coding assistance, debugging, planning, and design guidance throughout this project, the Express fallback route for deployment, API testing, and writing this README and the design document.
+We used Claude (Anthropic) for coding assistance, debugging, planning, and design guidance throughout this project, the Express fallback route for deployment, and API testing.
 
 Model Used:
 Claude (Anthropic), ChatGPT-5.6 Luna
