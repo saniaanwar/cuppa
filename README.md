@@ -16,20 +16,32 @@ bean reviews.
 
 [CS5610 Web Development, Fall 2026](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
 
+## GitHub Repository
+
+[shyamrachna25/cuppa — final-project-v2](https://github.com/shyamrachna25/cuppa/tree/final-project-v2)
+
 ## Live Website
 
-Render deployment URL - https://cuppa-o57w.onrender.com
+https://cuppa-v2-final-project.onrender.com
 
 Demo logins (seeded data): `demo_brewer` / `demo12345` for the Brew Log,
 `demo_taster1` to `demo_taster8` / `demo12345` for the Tasting Board.
 
+> Note: the app is hosted on a free Render instance. The first request
+> after ~15 minutes of inactivity may take up to 60 seconds while the
+> server wakes up.
+
 ## Video Demo
 
-https://youtu.be/t6FzCE6eVOc
+https://youtu.be/_wr20O_hBQw
 
 ## Presentation Slides
 
-https://docs.google.com/presentation/d/1klsWoxRvYt8AifepTm2B21Tyn-RhlUU2/edit?usp=sharing&ouid=100030749188864065891&rtpof=true&sd=true
+https://docs.google.com/presentation/d/1GfNU7tNbnISIFpkJhvJSrOYna_ceQ7Vm/edit?usp=sharing&ouid=100630538965045957456&rtpof=true&sd=true
+
+## Usability Study Report
+
+https://drive.google.com/file/d/18rzufUVzfGwuXvhLl10f6HuDP-LUJKj1/view?usp=sharing
 
 ## Project Objective
 
@@ -47,17 +59,28 @@ of coffee drinkers:
 
 ## Screenshots
 
+![Cuppa app preview](https://lh3.googleusercontent.com/d/1sFtvo4vRXirFb7Gdp7LOroTTZVmqTJwo)
+
 **Home**
-![Home page](./screenshots/Home.png)
+![Home page](./screenshots/v2/Home.png)
 
 **Log in**
-![Log in page](./screenshots/Login.png)
+![Log in page](./screenshots/v2/Login.png)
 
 **My Brews**
-![My Brews page](./screenshots/MyBrews.png)
+![My Brews page](./screenshots/v2/MyBrews.png)
 
-**Tasting Board**
-![Tasting Board page](./screenshots/TastingBoard.png)
+**Log a Brew**
+![Log a Brew page](./screenshots/v2/LogBrew.png)
+
+**Recipe Book**
+![Recipe Book page](./screenshots/v2/RecipeBook.png)
+
+**Coffee Reviews (Tasting Board)**
+![Coffee Reviews page](./screenshots/v2/CoffeeReviews.png)
+
+**My Reviews**
+![My Reviews page](./screenshots/v2/MyReviews.png)
 
 ## How to Use
 
@@ -206,6 +229,7 @@ UI).
    ```
    git clone https://github.com/shyamrachna25/cuppa.git
    cd cuppa
+   git checkout final-project-v2
    ```
 2. Install and set up the backend:
    ```
@@ -371,15 +395,15 @@ The tastings server only saves the fields above, so a client cannot set
 We used Claude (Anthropic) for coding assistance, debugging, planning, and design guidance throughout this project, the Express fallback route for deployment, API testing, and writing this README and the design document.
 
 Model Used:
-Claude (Anthropic), Chatgpt -5.6 Luna
+Claude (Anthropic), ChatGPT-5.6 Luna
 
 Example Prompts used:
-"Check if these files from my partner are ok to merge with our code." 
-"Help me check if my code satisifies the rubric of the project." "Help me write a Readme for my project."
+"Check if these files from my partner are ok to merge with our code."
+"Help me check if my code satisfies the rubric of the project."
+"Help me write a Readme for my project."
 
 What was not AI assisted:
 Core app architecture, MongoDB collection design, Tasting Board and Brew Log features, coffee-cup rating UI, color palette and CSS design, and Render deployment.
-
 
 The final website content and design were reviewed and customized by us.
 
